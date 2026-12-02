@@ -1,0 +1,6 @@
+# Lapis kedua: kalau berkas panel admin terlanjur terunggah, jangan dilayani.
+/admin.html          /404.html  404!
+/admin               /404.html  404!
+/js/admin.js         /404.html  404!
+/js/admin-guard.js   /404.html  404!
+/css/admin.css       /404.html  404!

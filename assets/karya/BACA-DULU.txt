@@ -1,0 +1,3 @@
+Taruh gambar karya di folder ini.
+Contoh nama file: poster-inacraft.png
+Lalu di admin.html tab Karya, tulis: assets/karya/poster-inacraft.png

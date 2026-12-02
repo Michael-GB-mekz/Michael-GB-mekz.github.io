@@ -1,0 +1,8 @@
+# Panel update hanya untuk komputer sendiri. Jangan diunggah ke hosting.
+admin.html
+js/admin.js
+js/admin-guard.js
+css/admin.css
+
+# hasil video promosi (berkas besar), bukan bagian situs
+Video Web Portofolio/
