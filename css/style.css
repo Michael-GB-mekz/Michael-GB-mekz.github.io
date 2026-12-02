@@ -523,3 +523,17 @@ a.karya.ig{text-decoration:none;color:inherit;cursor:pointer}
 
 /* template live report: bagian transparan tampil di atas latar putih */
 .karya .thumb.tpl{background:#fff}
+
+/* ---------- penyesuaian layar HP ---------- */
+@media (max-width:860px){
+  .nav-in{padding:10px 20px}
+  .nav-links{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  .nav-links a{padding:10px 14px}
+  .icon-btn{width:42px;height:42px}
+}
+@media (max-width:640px){
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
+  .stats div span{font-size:12px}
+  .cert .kat,.keg .kat{font-size:12px}
+  .hero p{font-size:16px}
+}
