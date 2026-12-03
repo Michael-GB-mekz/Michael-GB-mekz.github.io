@@ -6,3 +6,8 @@ css/admin.css
 
 # hasil video promosi (berkas besar), bukan bagian situs
 Video Web Portofolio/
+
+# berkas internal, bukan bagian situs
+README.md
+_headers
+_redirects

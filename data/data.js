@@ -1,5 +1,5 @@
 /* Isi portofolio. Semua teks situs ada di file ini.
-   Ubah lewat admin.html, atau edit langsung di sini lalu simpan. */
+   Edit langsung di sini lalu simpan. */
 window.PORTO_DATA = {
   "profil": {
     "nama": "Michael Gamaliel Bellarmino",
@@ -18,7 +18,7 @@ window.PORTO_DATA = {
     "email": "michaelgbbellarmino123@gmail.com",
     "instagram": "_michael_gb",
     "tiktok": "_michael_gb",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/michaelgamalielbellarmino",
     "insight": "100K+"
   },
   "pendidikan": [

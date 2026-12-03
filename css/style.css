@@ -537,3 +537,52 @@ a.karya.ig{text-decoration:none;color:inherit;cursor:pointer}
   .cert .kat,.keg .kat{font-size:12px}
   .hero p{font-size:16px}
 }
+
+/* ---------- perbaikan layout HP (anti geser ke samping) ---------- */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3,p,li{overflow-wrap:anywhere}
+.hero-grid>*,.about-grid>*,.entries>*,.entry>*{min-width:0}
+
+/* grid: lebar minimum tidak boleh melebihi lebar layar */
+.karya-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr))}
+.kat-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.karya-grid.video{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.karya-grid.banner{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.karya-grid.ori-l{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.web-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.skill-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.keg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+
+/* carousel sertifikat: kartu menyesuaikan lebar layar */
+.cert{flex-basis:min(340px,82vw)}
+.cert-track::before,.cert-track::after{flex-basis:calc(50% - min(170px,41vw))}
+
+@media (max-width:640px){
+  .subpage-first{padding-top:56px}
+  .hero{padding-top:24px}
+  .karya-grid.tall,.karya-grid.square{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .karya-grid.ig-reel,.karya-grid.ig-post{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .karya-grid.ori-p,.karya-grid.ori-s{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-text{padding:22px}
+  .kontak{padding:36px 20px}
+  .entry h3{font-size:19px}
+  .web{padding:22px}
+  .lede{font-size:15px}
+}
+@media (max-width:400px){
+  .hero h1{font-size:clamp(32px,10.5vw,44px)}
+  .entry{padding:18px 16px;gap:6px 14px}
+  .pres{padding:16px}
+  .btn{padding:11px 16px}
+  .karya-grid.tall,.karya-grid.square,.karya-grid.ig-reel,.karya-grid.ig-post,.karya-grid.ori-p,.karya-grid.ori-s{gap:10px}
+}
+
+/* kartu ID menggantung 172px + tinggi kartu ±390px: kotaknya harus cukup tinggi */
+.lanyard{height:585px}
+@media (max-width:900px){.lanyard{height:585px;margin-top:0;margin-bottom:8px}}
+
+/* margin samping HP: logo dan isi halaman sejajar, tidak mepet tepi */
+@media (max-width:860px){
+  .wrap{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+  header.nav .nav-in{padding:12px max(22px,env(safe-area-inset-right)) 12px max(22px,env(safe-area-inset-left))}
+}
