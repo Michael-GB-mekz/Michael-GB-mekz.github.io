@@ -1,5 +1,4 @@
-/* Isi portofolio. Semua teks situs ada di file ini.
-   Edit langsung di sini lalu simpan. */
+/* Isi portofolio. Diperbarui lewat admin.html pada 5/12/2026, 03.08.43 */
 window.PORTO_DATA = {
   "profil": {
     "nama": "Michael Gamaliel Bellarmino",
@@ -7,7 +6,6 @@ window.PORTO_DATA = {
     "headline": "Desain Visual · Konten · Operator Teknis",
     "lokasi": "Cilacap Selatan, Jawa Tengah",
     "status": "Terbuka untuk bekerja",
-    "statusAktif": true,
     "kartuPeran": "DESAIN & KONTEN",
     "kartuBadge": "FTI UAJY",
     "foto": "assets/foto-michael.jpg?v=2",
@@ -19,8 +17,8 @@ window.PORTO_DATA = {
     "email": "michaelgbbellarmino123@gmail.com",
     "instagram": "_michael_gb",
     "tiktok": "_michael_gb",
-    "linkedin": "https://www.linkedin.com/in/michaelgamalielbellarmino",
-    "insight": "100K+"
+    "insight": "100K+",
+    "linkedin": "https://www.linkedin.com/in/michaelgamalielbellarmino"
   },
   "pendidikan": [
     {
