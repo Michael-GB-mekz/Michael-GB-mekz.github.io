@@ -7,6 +7,7 @@ window.PORTO_DATA = {
     "headline": "Desain Visual · Konten · Operator Teknis",
     "lokasi": "Cilacap Selatan, Jawa Tengah",
     "status": "Terbuka untuk bekerja",
+    "statusAktif": true,
     "kartuPeran": "DESAIN & KONTEN",
     "kartuBadge": "FTI UAJY",
     "foto": "assets/foto-michael.jpg?v=2",
@@ -231,30 +232,50 @@ window.PORTO_DATA = {
       "klien": "Melrose Leather",
       "jenis": "Template",
       "tahun": "2026",
-      "gambar": "assets/karya/melrose-livereport-day1.jpg",
+      "gambar": "assets/karya/melrose-livereport-day1.webp",
       "catatan": "Template laporan harian selama Inacraft 2026 di JICC, dipakai lima hari berturut-turut.",
-      "lebar": 506,
-      "tinggi": 900
+      "lebar": 1080,
+      "tinggi": 1920
+    },
+    {
+      "judul": "Live Report Inacraft 2026 — Day 2",
+      "klien": "Melrose Leather",
+      "jenis": "Template",
+      "tahun": "2026",
+      "gambar": "assets/karya/melrose-livereport-day2.webp",
+      "catatan": "Seri yang sama untuk hari kedua pameran.",
+      "lebar": 1080,
+      "tinggi": 1920
     },
     {
       "judul": "Live Report Inacraft 2026 — Day 3",
       "klien": "Melrose Leather",
       "jenis": "Template",
       "tahun": "2026",
-      "gambar": "assets/karya/melrose-livereport-day3.jpg",
+      "gambar": "assets/karya/melrose-livereport-day3.webp",
       "catatan": "Seri yang sama untuk hari ketiga pameran.",
-      "lebar": 506,
-      "tinggi": 900
+      "lebar": 1080,
+      "tinggi": 1920
+    },
+    {
+      "judul": "Live Report Inacraft 2026 — Day 4",
+      "klien": "Melrose Leather",
+      "jenis": "Template",
+      "tahun": "2026",
+      "gambar": "assets/karya/melrose-livereport-day4.webp",
+      "catatan": "Seri yang sama untuk hari keempat pameran.",
+      "lebar": 1080,
+      "tinggi": 1920
     },
     {
       "judul": "Live Report Inacraft 2026 — Day 5",
       "klien": "Melrose Leather",
       "jenis": "Template",
       "tahun": "2026",
-      "gambar": "assets/karya/melrose-livereport-day5.jpg",
+      "gambar": "assets/karya/melrose-livereport-day5.webp",
       "catatan": "Hari terakhir rangkaian Inacraft 2026.",
-      "lebar": 506,
-      "tinggi": 900
+      "lebar": 1080,
+      "tinggi": 1920
     },
     {
       "judul": "Logo Melrose Leather",
@@ -1792,6 +1813,92 @@ window.PORTO_DATA = {
       "gambar": "assets/karya/drive/campus-ministry-template-live-report-template-lrday2.webp",
       "lebar": 787,
       "tinggi": 1400
+    },
+    {
+      "judul": "Template Live Report Workshop Holistik",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Template",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-template-live-report-workshop-holistik.webp",
+      "lebar": 1080,
+      "tinggi": 1920
+    },
+    {
+      "judul": "Poster Workshop Holistik",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-poster-workshop-holistik.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — Agustus 2026",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-agustus.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — September 2026",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-september.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — Oktober 2026",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-oktober.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — November 2026 (12.00 WIB)",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-november-1200.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — November 2026 (18.00 WIB)",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-november-1800.webp",
+      "lebar": 1080,
+      "tinggi": 1350
+    },
+    {
+      "judul": "Misa Jumat Pertama — Desember 2026",
+      "klien": "Campus Ministry UAJY",
+      "jenis": "Poster",
+      "kelompok": "Feeds Misa Jumat Pertama 2026",
+      "tahun": "2026",
+      "catatan": "",
+      "gambar": "assets/karya/drive/campus-ministry-feeds-misa-jumat-pertama-desember.webp",
+      "lebar": 1080,
+      "tinggi": 1350
     },
     {
       "judul": "Poster KSP UAJY 2026/2027",

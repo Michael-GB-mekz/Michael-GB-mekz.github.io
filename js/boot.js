@@ -3,6 +3,14 @@
 (function () {
   "use strict";
   var de = document.documentElement;
+  de.className += " anim"; /* animasi hanya aktif bila JS jalan */
+
+  /* anti clickjacking: situs ini tidak boleh dibungkus iframe di situs lain.
+     Header frame-ancestors tidak bisa dipasang di hosting statis, jadi dijaga dari sini. */
+  if (window.top !== window.self && location.protocol !== "file:") {
+    try { window.top.location.href = window.self.location.href; }
+    catch (e) { de.style.display = "none"; }
+  }
 
   /* tema yang tersimpan; hanya nilai "dark" atau "light" yang diterima.
      window.name dibaca lebih dulu: nilainya selalu yang terbaru di tab ini, dan ikut terbawa antar halaman

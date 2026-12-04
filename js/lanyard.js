@@ -1,8 +1,3 @@
-/* =========================================================
-   lanyard.js — kartu ID menggantung pada tali elastis.
-   Bisa diseret ke segala arah, lalu memantul dan berayun
-   sampai berhenti sendiri.
-   ========================================================= */
 window.initLanyard = function () {
   "use strict";
   var box = document.getElementById("lanyard");

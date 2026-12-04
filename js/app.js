@@ -1,7 +1,3 @@
-/* =========================================================
-   app.js — merender seluruh isi situs dari data/data.js
-   Ubah isi lewat data/data.js
-   ========================================================= */
 (function () {
   "use strict";
 
@@ -93,7 +89,10 @@
 
   /* ---------------- hero ---------------- */
   var P = D.profil || {};
-  if (has(P.status)) $("#heroStatus").textContent = P.status;
+  /* status "Terbuka untuk bekerja": tampil hanya bila saklarnya aktif di panel admin (statusAktif) */
+  var statusOn = P.statusAktif === true && has(P.status);
+  var stEl = document.querySelector(".hero .status");
+  if (stEl) { if (statusOn) $("#heroStatus").textContent = P.status; else stEl.style.display = "none"; }
   $("#heroNama").textContent = (P.nama || "").split(" ")[0] || "Michael";
   $("#heroRole").textContent = P.headline || "";
   $("#heroIntro").textContent = (P.bio && P.bio[0]) || "";
@@ -106,7 +105,7 @@
   $("#idPeran").textContent = P.kartuPeran || "";
   $("#idBadge").textContent = P.kartuBadge || "";
   $("#idTop").textContent = P.kartuBadge || "ID";
-  $("#strapText").textContent = ((P.nama || "") + " ✦ PORTOFOLIO ✦ ").toUpperCase();
+  $("#strapText").textContent = ((P.nama || "") + " · PORTOFOLIO · ").toUpperCase();
   if (has(P.foto)) {
     $("#idPhoto").innerHTML = '<img src="' + esc(P.foto) + '" alt="Foto ' + esc(P.nama) + '">';
   } else {
@@ -178,7 +177,7 @@
   var kv = [
     ["Nama", P.nama], ["Panggilan", P.panggilan], ["Lokasi", P.lokasi],
     ["Pendidikan", (function () { var e = (D.pendidikan || [])[0]; return e ? (has(e.jenjang) ? e.jenjang + ", " : "") + (e.institusi || "").replace("Universitas Atma Jaya Yogyakarta", "UAJY") : ""; })()],
-    ["Status", P.status]
+    ["Status", statusOn ? P.status : ""]
   ].filter(function (r) { return has(r[1]); });
   $("#aboutKv").innerHTML = kv.map(function (r) {
     return "<div><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>";
@@ -380,7 +379,11 @@
     } else {
       /* halaman daftar kategori */
       var hub = el("div", "kat-grid"); grid.appendChild(hub);
-      groups.forEach(function (g) {
+      /* kategori dengan karya terbanyak tampil paling atas (urutan semula dipertahankan bila jumlahnya sama) */
+      groups.map(function (g, i) { return { g: g, i: i }; })
+        .sort(function (a, b) { return b.g.isi.length - a.g.isi.length || a.i - b.i; })
+        .forEach(function (o) {
+        var g = o.g;
         var a = el("a", "card kat-card", "<h3>" + esc(g.nama) + "</h3><p>" + g.isi.length + " " + (g.satuan || "karya") + "</p><span>Buka &rarr;</span>");
         a.href = "karya.html?b=" + g.slug; hub.appendChild(a);
       });
@@ -510,7 +513,7 @@
     var juara = /juara\s*1/i.test(p.judul || "");
     var n = el("article", "card pres");
     n.innerHTML =
-      '<div class="medal' + (juara ? "" : " plain") + '">' + (juara ? "1" : "★") + "</div>" +
+      '<div class="medal' + (juara ? "" : " plain") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a1 1 0 0 0-1 1c0 2.2 1.5 3.7 3.7 4M16 6h2.5a1 1 0 0 1 1 1c0 2.2-1.5 3.7-3.7 4"/><path d="M12 13v3.5M9 20h6M10 16.5h4v3.5h-4z"/></svg></div>' +
       "<div><h3>" + esc(p.judul) + "</h3><p>" + esc(p.penyelenggara || "") +
       (has(p.detail) ? " · " + esc(p.detail) : "") + "</p></div>" +
       "<time>" + esc(p.tanggal || "") + "</time>";
@@ -683,4 +686,40 @@
 
   /* kartu ID digantung setelah data siap */
   if (window.initLanyard) window.initLanyard();
+})();
+
+/* ---------- animasi scroll: kartu muncul halus + bilah progres ---------- */
+(function () {
+  "use strict";
+  var de = document.documentElement;
+  if (!/\banim\b/.test(de.className) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var bar = document.createElement("div"); bar.id = "prog"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var tick = false;
+  function prog() {
+    tick = false;
+    var h = de.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+  }
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(prog); } }, { passive: true });
+  prog();
+
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+
+  var SEL = "h2.title,.lede,.about-text,.side-card,.entry,.web,.pres,.skill,.kat-card,.karya,.keg,.kontak,.ig-lbl,.karya-sub,.karya-sub2";
+  function pasang(root) {
+    [].forEach.call(root.querySelectorAll(SEL), function (n) {
+      if (n.classList.contains("rv") || n.closest(".hero")) return;
+      var sib = n.parentNode ? [].indexOf.call(n.parentNode.children, n) : 0;
+      n.style.transitionDelay = Math.min(sib % 6, 5) * 60 + "ms";
+      n.classList.add("rv"); io.observe(n);
+    });
+  }
+  pasang(document);
+  /* yang sudah tampil saat dibuka: beri waktu satu frame supaya transisinya terlihat */
+  setTimeout(function () { [].forEach.call(document.querySelectorAll(".rv"), function (n) { var r = n.getBoundingClientRect(); if (r.top < window.innerHeight) n.classList.add("in"); }); }, 60);
 })();
